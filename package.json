@@ -1,0 +1,28 @@
+{
+  "name": "gemini-flash-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "gemini",
+    "ai",
+    "api",
+    "google",
+    "express",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Express.js API service for Google Gemini AI models",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.2.1",
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}
