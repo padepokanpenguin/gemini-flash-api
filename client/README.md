@@ -20,29 +20,43 @@ A simple, responsive web-based chat interface for the Gemini Flash API.
 
 ### Installation
 
-1. **Navigate to the client directory:**
+1. **Start the API server** (from the root directory):
 ```bash
-cd client
+npm start
 ```
 
-2. **Open the chat interface:**
-   - **Option 1**: Open `index.html` directly in your browser
-   - **Option 2**: Use a local web server (recommended for better security):
-   
+2. **Start the chat client** (choose one option):
+
+   **Option 1: Using npm script (from root directory)**
    ```bash
-   # Using Python 3
-   python -m http.server 8080
+   npm run client
+   ```
+   *Note: This uses npx http-server and will auto-install if needed*
+
+   **Option 2: Manual setup**
+   ```bash
+   # Navigate to client directory
+   cd client
    
-   # Using Node.js (if you have http-server installed)
-   npx http-server -p 8080
-   
-   # Using PHP
-   php -S localhost:8080
+   # Use any local web server:
+   npx http-server -p 8080         # Node.js http-server (recommended)
+   python -m http.server 8080      # Python 3
+   php -S localhost:8080           # PHP built-in server
+   ```
+
+   **Option 3: Direct browser access**
+   ```bash
+   # Simply open the file directly in your browser
+   open client/index.html          # macOS
+   start client/index.html         # Windows
+   xdg-open client/index.html      # Linux
    ```
 
 3. **Access the chat bot:**
-   - Direct file: `file:///path/to/client/index.html`
    - Local server: `http://localhost:8080`
+   - Direct file: `file:///path/to/client/index.html`
+
+**Note:** The API server includes CORS headers, so both direct file access and local server hosting should work. However, using a local server is recommended for a more realistic development environment.
 
 ## 🎯 Usage
 

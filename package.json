@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "client": "echo Starting chat client on http://localhost:8080 && echo Note: This will install http-server if not already available && cd client && npx http-server -p 8080",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [

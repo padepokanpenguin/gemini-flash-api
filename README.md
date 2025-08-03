@@ -61,27 +61,56 @@ For immediate testing and demonstration, use the included web chat client:
 
 1. **Start the API server** (as described above)
 
-2. **Open the chat client:**
+2. **Start the chat client:**
    ```bash
-   # Navigate to client directory
+   # Using the npm script (uses Node.js http-server)
+   npm run client
+   
+   # OR manually navigate to client directory
    cd client
    
-   # Open directly in browser
-   open index.html
-   
-   # OR use a local server (recommended)
-   python -m http.server 8080
-   # Then visit: http://localhost:8080
+   # Then use any of these options:
+   npx http-server -p 8080          # Node.js http-server (recommended)
+   python -m http.server 8080       # Python 3
+   php -S localhost:8080            # PHP built-in server
    ```
 
-3. **Start chatting with Gemini AI!**
+3. **Access the chat interface:**
+   - Visit: `http://localhost:8080`
+   - Or open `client/index.html` directly in your browser
+
+4. **Start chatting with Gemini AI!**
    - Type messages in the chat interface
    - The AI maintains conversation context
    - Automatic error handling and reconnection
 
-The chat client provides a user-friendly interface to test all the API's chat functionality without writing any code.
+**Note:** The `npm run client` command uses `npx http-server` which will automatically install if not available. No additional dependencies required!
 
-## 📖 API Documentation
+## � Available Scripts
+
+The project includes several npm scripts for development and testing:
+
+```bash
+# Start the API server in production mode
+npm start
+
+# Start the API server with auto-restart for development
+npm run dev
+
+# Start the chat client web interface (uses Node.js http-server)
+npm run client
+
+# Run tests (currently placeholder)
+npm test
+```
+
+**Script Details:**
+- `npm start` - Runs the API server on port 3000
+- `npm run dev` - Runs the API server with Node.js watch mode for development
+- `npm run client` - Starts http-server on port 8080 to serve the chat client (auto-installs if needed)
+- `npm test` - Placeholder for future test implementation
+
+## �📖 API Documentation
 
 ### Base URL
 ```
