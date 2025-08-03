@@ -12,6 +12,7 @@ A production-ready Express.js REST API service for interacting with Google's Gem
 - 🔧 **Multiple Models** - Support for Gemini 2.0 Flash, 1.5 Pro, and experimental variants
 - 🛡️ **Error Handling** - Comprehensive error handling and validation middleware
 - 📝 **Request Validation** - Input validation and sanitization
+- 🤖 **Web Chat Client** - Ready-to-use web interface for testing and demonstration
 - 🚀 **Production Ready** - Built with Express.js best practices and security considerations
 
 ## 📋 Prerequisites
@@ -53,6 +54,32 @@ npm start
 ```
 
 The API will be available at `http://localhost:3000`
+
+## 🤖 Quick Start with Chat Client
+
+For immediate testing and demonstration, use the included web chat client:
+
+1. **Start the API server** (as described above)
+
+2. **Open the chat client:**
+   ```bash
+   # Navigate to client directory
+   cd client
+   
+   # Open directly in browser
+   open index.html
+   
+   # OR use a local server (recommended)
+   python -m http.server 8080
+   # Then visit: http://localhost:8080
+   ```
+
+3. **Start chatting with Gemini AI!**
+   - Type messages in the chat interface
+   - The AI maintains conversation context
+   - Automatic error handling and reconnection
+
+The chat client provides a user-friendly interface to test all the API's chat functionality without writing any code.
 
 ## 📖 API Documentation
 
@@ -442,7 +469,58 @@ The API includes built-in rate limiting:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+## � Project Structure
+
+```
+gemini-flash-api/
+├── client/                 # Web chat client
+│   ├── index.html         # Chat interface HTML
+│   ├── styles.css         # UI styling
+│   ├── script.js          # Chat functionality
+│   └── README.md          # Client documentation
+├── middleware/            # Express middleware
+│   ├── errorHandler.js    # Global error handling
+│   └── validation.js      # Request validation
+├── routes/               # API route handlers
+│   └── gemini.js         # Gemini AI endpoints
+├── services/             # Business logic
+│   └── geminiService.js  # Gemini AI service wrapper
+├── utils/                # Utility functions
+│   └── helpers.js        # Helper functions
+├── .env.example          # Environment variables template
+├── .gitignore           # Git ignore rules
+├── package.json         # Project configuration
+├── server.js            # Main application entry
+└── README.md            # This documentation
+```
+
+## 🤖 Chat Client
+
+The included web chat client (`client/` directory) provides:
+
+- **Real-time Chat Interface** - Clean, responsive design for desktop and mobile
+- **Session Management** - Automatic chat session initialization and maintenance
+- **Error Handling** - User-friendly error messages and recovery
+- **Typing Indicators** - Visual feedback during AI response generation
+- **Auto-scroll** - Automatically scrolls to show latest messages
+
+### Client Features
+
+- Built with vanilla JavaScript (no frameworks required)
+- Responsive CSS design that works on all devices
+- Comprehensive error handling for network issues
+- Visual feedback for user interactions
+- Clean message formatting and display
+
+### Using the Chat Client
+
+1. Ensure your API server is running on `http://localhost:3000`
+2. Open `client/index.html` in your browser or serve via local server
+3. Start chatting - the client handles all API communication automatically
+
+For detailed client documentation, see [`client/README.md`](client/README.md).
+
+## �📄 License
 
 This project is licensed under the ISC License. See the LICENSE file for details.
 
